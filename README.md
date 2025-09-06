@@ -28,7 +28,7 @@ You can try it out live here:
 
 ### 💻 Tech Stack
 
-I built this project using just the fundamentals:
+I built this project using the fundamentals:
 
 - **HTML5**
 - **CSS3** (used custom properties/variables to manage the colors)
