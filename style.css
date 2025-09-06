@@ -1,0 +1,227 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+:root {
+
+  --bg-color: #0000; /* Light gray page background */
+  --header-bg: #343a40; /* Dark gray for header */
+  --primary-accent: #007bff; /* Main blue for buttons */
+  --primary-accent-dark: #0056b3; /* Darker blue for hover */
+  --text-color: #212529; /* Dark text for readability */
+  --light-gray: #e9ecef; /* Light border/background color */
+  --white: #ffffff;
+
+  /* --- Bar Colors --- */
+  --bar-default: #ced4da; /* Default bar color */
+  --bar-compare: #ffc107; /* Yellow for comparing */
+  --bar-swap: #dc3545; /* Red for swapping */
+  --bar-sorted: #28a745; /* Green for sorted */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+  text-decoration: none;
+  border: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* --- Header & Navigation --- */
+.nav-container {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  background-color: var(--header-bg);
+  color: var(--white);
+  font-size: 1.5em;
+  font-weight: 400;
+  padding: 0.8em 1em;
+  text-align: center;
+  cursor: pointer;
+}
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1em;
+  padding: 1em;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--light-gray);
+}
+
+/* --- Modern Button & Menu Styles --- */
+.navbar a,
+.navbar .start {
+  background-color: var(--primary-accent);
+  color: var(--white);
+  padding: 10px 18px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.navbar a:hover,
+.navbar .start:hover {
+  background-color: var(--primary-accent-dark);
+}
+
+.navbar select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: #f8f9fa;
+  border: 1px solid #ced4da;
+  padding: 8px 30px 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007CB2%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
+  background-repeat: no-repeat;
+  background-position: right 10px top 50%;
+  background-size: 10px auto;
+  font-size: 16px;
+}
+
+.navbar > .icon {
+  display: none; /* Hides the hamburger menu icon */
+}
+
+/* --- Visualizer Area --- */
+.center {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2em 1em;
+}
+
+.array {
+  display: flex;
+  align-items: flex-end;
+  height: 450px; /* Increased height */
+  width: 100%;
+  max-width: 900px;
+  padding: 1rem;
+  flex-direction: row;
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.cell {
+  flex: 1;
+  margin: 0 1px;
+  background-color: var(--bar-default);
+  border-radius: 3px 3px 0 0; /* Slightly rounded top corners */
+  transition: all 0.3s ease;
+}
+
+/* --- Bar State Colors --- */
+.cell.done {
+  background-color: var(--bar-sorted);
+}
+
+.cell.visited {
+  background-color: var(--bar-compare);
+}
+
+.cell.current {
+  background-color: var(--bar-swap);
+}
+
+/* The .min class is not used in this theme, but you can assign a color if needed */
+.cell.min {
+  background-color: #9d4edd; /* A nice purple */
+}
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  font-size: 16px;
+  color: #6c757d;
+  padding: 1em;
+  font-weight: 400;
+  visibility: hidden; /* This is in your original code */
+}
+
+#time,
+#Ttime {
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.footerr {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 1rem 1em;
+  background: var(--header-bg);
+  color: var(--white);
+}
+
+.social-media {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footerr .social-media a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: transparent;
+  border: 2px solid var(--primary-accent);
+  border-radius: 50%;
+  font-size: 1.4rem;
+  color: var(--primary-accent);
+  transition: all 0.3s ease;
+}
+
+.footerr .social-media a:hover {
+  background: var(--primary-accent);
+  color: var(--white);
+  box-shadow: 0 0 1rem var(--primary-accent);
+}
+
+.footerr-text {
+  width: 100%;
+  text-align: center;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+
+/* --- Responsive Design --- */
+@media screen and (max-width: 768px) {
+  .navbar {
+    gap: 0.5em;
+  }
+  .navbar a,
+  .navbar .start,
+  .navbar select {
+    flex-basis: 45%; /* Make controls take up more width */
+    text-align: center;
+    padding: 10px 5px;
+  }
+  .title {
+    font-size: 1.2rem;
+  }
+}
